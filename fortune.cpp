@@ -8,6 +8,9 @@
 #include <windows.h>
 using namespace std;
 
+// 求测人。卦象与四柱由古法定，不随人改；但解读（断语、宜忌、幸运、分数）随人而异
+string gName;
+
 // ==================== 基础工具 ====================
 unsigned hashStr(const string& s) {
     unsigned h = 2166136261u;
@@ -155,7 +158,7 @@ void printReading(const Reading& r, int q) {
         Sleep(160);
     }
     line();
-    string k = to_string(r.seed);
+    string k = gName + "|" + to_string(r.seed);
     int oi = pick(k, string("o") + (char)('0' + q), 6);
     int iy = pick(k, "yi", 8), ij = pick(k, "ji", 8);
     int c1 = pick(k, "c1", 8), c2 = pick(k, "c2", 8);
@@ -446,6 +449,7 @@ int main() {
 
     string name = ask("\n报上名来：");
     if (name.empty()) name = "无名氏";
+    gName = name;
 
     while (true) {
         puts("");
